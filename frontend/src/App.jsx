@@ -6,16 +6,17 @@ import { useEffect } from 'react';
 function App() {
   
   const[jokes, setJokes] = useState([]);
-
+  
   useEffect(() => {
     axios.get('/api/jokes')
     .then((response) => { 
+       console.log("API RESPONSE: ", response.data);
        setJokes(response.data);
     })
     .catch((error) => {
        console.log(error);
     })
-  },[]);
+  },[jokes]);
   
   return (
     <>
@@ -23,12 +24,12 @@ function App() {
       <p>JOKES: {jokes.length}</p>
 
       {
-        jokes.map((joke, index) => {
-            <div key={joke.id}>
-              <h3>{joke.title}</h3>
-              <p>{joke.content}</p>
-            </div> 
-         })
+        jokes.map((joke) => (
+          <div key={joke.id}>
+            <h3>{joke.title}</h3>
+            <p>{joke.content}</p>
+          </div>
+        ))
       }
     </>
   )
